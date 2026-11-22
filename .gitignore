@@ -1,0 +1,20 @@
+# Entornos virtuales y Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Compilación PyInstaller
+build/
+dist/
+
+# Logs y archivos temporales
+*.log
+*.rsc
+
+# IDEs y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
