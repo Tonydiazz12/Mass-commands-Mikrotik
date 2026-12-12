@@ -6,11 +6,14 @@ Herramienta de escritorio en Python con interfaz gráfica para conectarse de for
 
 ## Características principales
 
-- **Interfaz gráfica moderna** en modo oscuro construida con `customtkinter`.
-- **Ejecución masiva y concurrente** de hasta `10` equipos en paralelo (`ThreadPoolExecutor`).
+- **Interfaz gráfica moderna** en modo oscuro construida con `customtkinter`, con paleta sobria de operación de red, tarjetas KPI en tiempo real y soporte HiDPI.
+- **Ejecución masiva y concurrente** configurable (`5`, `10`, `15`, `20` o `30` hilos en paralelo con `ThreadPoolExecutor`) y opción para detener ejecuciones en curso.
 - **Carga e importación de scripts `.rsc`:** Sube el archivo seleccionado mediante **SFTP** al equipo remoto y ejecuta `/import file=<archivo.rsc>` (ideal para MikroTik RouterOS).
-- **Ejecución de comandos directos:** Permite ingresar un bloque de comandos línea por línea (ignora líneas vacías y comentarios que inicien con `#`).
-- **Monitorización en tiempo real:** Panel de log con el estado de conexión por IP, contadores de éxitos (`✅`) y fallos (`❌`), y barra de progreso.
+- **Ejecución de comandos directos:** Permite ingresar un bloque de comandos línea por línea (ignora líneas vacías y comentarios que inicien con `#`) e importar listas de IPs desde `.txt` o `.csv`.
+- **Log estructurado con filtrado rápido:**
+  - Filtros instantáneos de **Todos**, **Éxitos** y **Fallos** (también accesibles haciendo clic en las tarjetas de resumen) más búsqueda en tiempo real por IP o mensaje de error.
+  - Dos vistas sincronizadas: **Resumen** (tabla ordenable por estado, IP, hora, duración y detalle, con columna **Copiar IP** de un clic, menú contextual con clic derecho, copia rápida con doble clic o `Ctrl+C` incluso con selección múltiple, y panel de inspección por equipo) y **Consola** (log cronológico con colores por estado).
+  - Acciones rápidas sobre los resultados: **Copiar IPs** filtradas, **Cargar fallos** en la lista de IPs para reintentar y **Exportar** a `.csv` o `.txt`.
 - **Empaquetable a `.exe`:** Incluye el archivo `Bot_Mikrotik.spec` para generar un ejecutable independiente con PyInstaller.
 
 ---
@@ -62,7 +65,7 @@ Herramienta de escritorio en Python con interfaz gráfica para conectarse de for
 2. **Lista de IPs:** Pega o escribe las direcciones IP de los equipos, **una por línea**.
 3. **Archivo `.rsc` (opcional):** Haz clic en **Seleccionar archivo .rsc** si deseas subir e importar un script de RouterOS vía SFTP.
 4. **Script sencillo (opcional):** Escribe comandos de terminal (uno por línea). Las líneas vacías y las que comienzan con `#` se omiten automáticamente.
-5. **Aplicar Configuración:** Haz clic en el botón verde **Aplicar Configuración** y observa el progreso y los resultados en el panel derecho (**Log de Ejecución**).
+5. **Aplicar configuración:** Haz clic en **Aplicar configuración** y sigue el avance en el panel derecho (**Log de ejecución**). Puedes alternar entre **Todos**, **Éxitos** y **Fallos**, buscar por IP o error, cambiar entre vista **Resumen** y **Consola**, o usar **Cargar fallos** para reintentar únicamente los equipos con error.
 
 > [!NOTE]
 > Si seleccionas un archivo `.rsc` y además escribes comandos en **Script sencillo**, primero se subirá e importará el `.rsc` y después se ejecutarán los comandos línea por línea.
